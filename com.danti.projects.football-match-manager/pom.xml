@@ -21,11 +21,13 @@
 		<maven-surefire.version>3.5.6</maven-surefire.version>
 		<jacoco-maven-plugin-version>0.8.15</jacoco-maven-plugin-version>
 		<coveralls-maven-plugin-version>5.1.0</coveralls-maven-plugin-version>
+		<sonar-maven-plugin-version>5.7.0.6970</sonar-maven-plugin-version>
 
 		<!-- JaCoCo exclusions -->
-		<jacoco.exclusions>
-			com/danti/football/model/*
-		</jacoco.exclusions>
+		<jacoco.exclusions> com/danti/football/model/* </jacoco.exclusions>
+		
+		<!--  SonarCloud exclusions -->
+		<sonar.coverage.exclusions>**/model/*.*</sonar.coverage.exclusions>
 	</properties>
 
 	<dependencies>
@@ -74,8 +76,13 @@
 					<artifactId>coveralls-maven-plugin</artifactId>
 					<version>${coveralls-maven-plugin-version}</version>
 					<configuration>
-						<repoToken>${env.COVERALLS_REPO_TOKEN}</repoToken>
+						<repoToken>${env.COVERALLS_TOKEN}</repoToken>
 					</configuration>
+				</plugin>
+				<plugin>
+					<groupId>org.sonarsource.scanner.maven</groupId>
+					<artifactId>sonar-maven-plugin</artifactId>
+					<version>${sonar-maven-plugin-version}</version>
 				</plugin>
 			</plugins>
 		</pluginManagement>
