@@ -150,6 +150,7 @@
 						<artifactId>pitest-maven</artifactId>
 						<executions>
 							<execution>
+								<phase>verify</phase>
 								<goals>
 									<goal>mutationCoverage</goal>
 								</goals>
