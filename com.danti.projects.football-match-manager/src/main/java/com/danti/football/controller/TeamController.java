@@ -6,8 +6,8 @@ import com.danti.football.view.MatchManagerView;
 
 public class TeamController {
 
-	private MatchManagerView managerView;
-	private TeamRepository teamRepository;
+	private final MatchManagerView managerView;
+	private final TeamRepository teamRepository;
 
 	public TeamController(MatchManagerView managerView, TeamRepository teamRepository) {
 		this.managerView = managerView;
