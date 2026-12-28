@@ -5,6 +5,7 @@ import static org.mockito.Mockito.*;
 import java.util.Arrays;
 import java.util.List;
 
+import org.mockito.InOrder;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
@@ -36,7 +37,7 @@ public class TeamControllerTest {
 	}
 
 	@After
-	public void realaseMocks() throws Exception {
+	public void releaseMocks() throws Exception {
 		closeable.close();
 	}
 
@@ -47,5 +48,28 @@ public class TeamControllerTest {
 			.thenReturn(teams);
 		teamController.allTeams();
 		verify(managerView).showAllTeams(teams);
+	}
+
+	@Test
+	public void testNewTeamWhenTeamDoesNotAlreadyExist() {
+		Team team = new Team("1", "team");
+		when(teamRepository.findById("1"))
+			.thenReturn(null);
+		teamController.newTeam(team);
+		InOrder inOrder = inOrder(teamRepository, managerView);
+		inOrder.verify(teamRepository).save(team);
+		inOrder.verify(managerView).teamAdded(team);
+	}
+
+	@Test
+	public void testNewTeamWhenTeamAlreadyExist() {
+		Team teamToAdd = new Team("1", "new team");
+		Team existingTeam = new Team("1", "existing team");
+		when(teamRepository.findById("1"))
+			.thenReturn(existingTeam);
+		teamController.newTeam(teamToAdd);
+		verify(managerView)
+			.showTeamError("Already existing team with id 1", existingTeam);
+		verifyNoMoreInteractions(ignoreStubs(teamRepository));
 	}
 }
