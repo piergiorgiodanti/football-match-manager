@@ -15,9 +15,9 @@ public class TeamMongoRepository implements TeamRepository {
 
 	private final MongoCollection<Document> teamCollection;
 
-	public TeamMongoRepository(MongoClient client, String teamDatabaseName, String teamCollectionName) {
+	public TeamMongoRepository(MongoClient client, String databaseName, String teamCollectionName) {
 		teamCollection = client
-				.getDatabase(teamDatabaseName)
+				.getDatabase(databaseName)
 				.getCollection(teamCollectionName);
 	}
 
@@ -37,16 +37,16 @@ public class TeamMongoRepository implements TeamRepository {
 		return null;
 	}
 
-	private Team fromDocumentToTeam(Document d) {
-		return new Team("" + d.get("id"), "" + d.get("name"));
-	}
-
 	@Override
 	public void save(Team team) {
 		teamCollection.insertOne(
 				new Document()
 				.append("id", team.getId())
 				.append("name", team.getName()));
+	}
+
+	private Team fromDocumentToTeam(Document d) {
+		return new Team(d.getString("id"), d.getString("name"));
 	}
 
 }

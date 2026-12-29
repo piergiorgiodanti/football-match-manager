@@ -30,7 +30,7 @@
 		<pitest-maven-version>1.25.9</pitest-maven-version>
 
 		<!-- JaCoCo exclusions -->
-		<jacoco.exclusions> com/danti/football/model/* </jacoco.exclusions>
+		<jacoco.exclusions>**/model/*.*</jacoco.exclusions>
 
 		<!--  SonarCloud exclusions -->
 		<sonar.coverage.exclusions>**/model/*.*</sonar.coverage.exclusions>

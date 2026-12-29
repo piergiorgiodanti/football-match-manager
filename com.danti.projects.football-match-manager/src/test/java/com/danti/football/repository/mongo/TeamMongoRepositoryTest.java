@@ -1,14 +1,10 @@
 package com.danti.football.repository.mongo;
 
-import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.*;
 
 import java.net.InetSocketAddress;
 import java.util.List;
 import java.util.stream.StreamSupport;
-
-import com.danti.football.model.Team;
-import com.mongodb.MongoClient;
-import com.mongodb.ServerAddress;
 
 import org.bson.Document;
 import org.junit.After;
@@ -17,11 +13,14 @@ import org.junit.Before;
 import org.junit.BeforeClass;
 import org.junit.Test;
 
-import de.bwaldvogel.mongo.MongoServer;
-import de.bwaldvogel.mongo.backend.memory.MemoryBackend;
-
+import com.danti.football.model.Team;
+import com.mongodb.MongoClient;
+import com.mongodb.ServerAddress;
 import com.mongodb.client.MongoCollection;
 import com.mongodb.client.MongoDatabase;
+
+import de.bwaldvogel.mongo.MongoServer;
+import de.bwaldvogel.mongo.backend.memory.MemoryBackend;
 
 public class TeamMongoRepositoryTest {
 
@@ -102,11 +101,11 @@ public class TeamMongoRepositoryTest {
 					.append("id", id)
 					.append("name", name));
 	}
-	
+
 	private List<Team> readAllTeamsFromDatabase() {
 		return StreamSupport.
 				stream(teamCollection.find().spliterator(), false)
-				.map(d -> new Team("" + d.get("id"), "" + d.get("name")))
+				.map(d -> new Team(d.getString("id"), d.getString("name")))
 				.toList();
 	}
 
