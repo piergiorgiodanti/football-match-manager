@@ -7,7 +7,6 @@
 	<version>0.0.1-SNAPSHOT</version>
 
 	<properties>
-		<assertj-core-version>3.27.7</assertj-core-version>
 
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 
@@ -21,6 +20,8 @@
 		<mongo-java-driver-version>3.12.14</mongo-java-driver-version>
 		<logback-classic-version>1.5.37</logback-classic-version>
 		<mongo-java-server-version>1.11.1</mongo-java-server-version>
+		<assertj-core-version>3.27.7</assertj-core-version>
+		<testcontainers-version>1.21.4</testcontainers-version>
 
 		<!-- Plugin versions -->
 		<maven-surefire.version>3.5.6</maven-surefire.version>
@@ -28,6 +29,7 @@
 		<coveralls-maven-plugin-version>5.1.0</coveralls-maven-plugin-version>
 		<sonar-maven-plugin-version>5.7.0.6970</sonar-maven-plugin-version>
 		<pitest-maven-version>1.25.9</pitest-maven-version>
+		<build-helper-maven-plugin-version>3.6.1</build-helper-maven-plugin-version>
 
 		<!-- JaCoCo exclusions -->
 		<jacoco.exclusions>**/model/*.*</jacoco.exclusions>
@@ -76,6 +78,14 @@
 			<groupId>de.bwaldvogel</groupId>
 			<artifactId>mongo-java-server</artifactId>
 			<version>${mongo-java-server-version}</version>
+			<scope>test</scope>
+		</dependency>
+
+		<dependency>
+			<groupId>org.testcontainers</groupId>
+			<artifactId>mongodb</artifactId>
+			<version>${testcontainers-version}</version>
+			<scope>test</scope>
 		</dependency>
 
 	</dependencies>
@@ -147,6 +157,30 @@
 
 			</plugins>
 		</pluginManagement>
+
+		<plugins>
+
+			<plugin>
+				<groupId>org.codehaus.mojo</groupId>
+				<artifactId>build-helper-maven-plugin</artifactId>
+				<version>${build-helper-maven-plugin-version}</version>
+				<executions>
+					<execution>
+						<id>add-test-source</id>
+						<phase>generate-test-sources</phase>
+						<goals>
+							<goal>add-test-source</goal>
+						</goals>
+						<configuration>
+							<sources>
+								<source>src/it/java</source>
+							</sources>
+						</configuration>
+					</execution>
+				</executions>
+			</plugin>
+
+		</plugins>
 
 	</build>
 
