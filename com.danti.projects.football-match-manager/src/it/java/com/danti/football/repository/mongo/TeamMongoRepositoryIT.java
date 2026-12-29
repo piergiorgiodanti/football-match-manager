@@ -87,4 +87,5 @@ public class TeamMongoRepositoryIT {
 				.map(d -> new Team(d.getString("id"), d.getString("name")))
 				.toList();
 	}
+
 }
