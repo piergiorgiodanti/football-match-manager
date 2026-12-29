@@ -7,7 +7,6 @@
 	<version>0.0.1-SNAPSHOT</version>
 
 	<properties>
-		<assertj-core-version>3.27.7</assertj-core-version>
 
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 
@@ -21,6 +20,8 @@
 		<mongo-java-driver-version>3.12.14</mongo-java-driver-version>
 		<logback-classic-version>1.5.37</logback-classic-version>
 		<mongo-java-server-version>1.11.1</mongo-java-server-version>
+		<assertj-core-version>3.27.7</assertj-core-version>
+		<testcontainers-version>1.21.4</testcontainers-version>
 
 		<!-- Plugin versions -->
 		<maven-surefire.version>3.5.6</maven-surefire.version>
@@ -28,12 +29,22 @@
 		<coveralls-maven-plugin-version>5.1.0</coveralls-maven-plugin-version>
 		<sonar-maven-plugin-version>5.7.0.6970</sonar-maven-plugin-version>
 		<pitest-maven-version>1.25.9</pitest-maven-version>
+		<build-helper-maven-plugin-version>3.6.1</build-helper-maven-plugin-version>
+		<maven-failsafe-plugin-version>3.5.6</maven-failsafe-plugin-version>
 
 		<!-- JaCoCo exclusions -->
 		<jacoco.exclusions>**/model/*.*</jacoco.exclusions>
 
-		<!--  SonarCloud exclusions -->
+		<!--  SonarCloud configurations -->
 		<sonar.coverage.exclusions>**/model/*.*</sonar.coverage.exclusions>
+		<sonar.tests>
+			${project.basedir}/src/test/java,
+			${project.basedir}/src/it/java
+		</sonar.tests>
+		<sonar.junit.reportPaths>
+			${project.build.directory}/surefire-reports,
+			${project.build.directory}/failsafe-reports
+		</sonar.junit.reportPaths>
 
 	</properties>
 
@@ -76,6 +87,14 @@
 			<groupId>de.bwaldvogel</groupId>
 			<artifactId>mongo-java-server</artifactId>
 			<version>${mongo-java-server-version}</version>
+			<scope>test</scope>
+		</dependency>
+
+		<dependency>
+			<groupId>org.testcontainers</groupId>
+			<artifactId>mongodb</artifactId>
+			<version>${testcontainers-version}</version>
+			<scope>test</scope>
 		</dependency>
 
 	</dependencies>
@@ -87,6 +106,11 @@
 
 				<plugin>
 					<groupId>org.apache.maven.plugins</groupId>
+					<artifactId>maven-surefire-plugin</artifactId>
+					<version>${maven-surefire.version}</version>
+				</plugin>
+
+				<plugin>
 					<artifactId>maven-surefire-report-plugin</artifactId>
 					<version>${maven-surefire.version}</version>
 				</plugin>
@@ -135,8 +159,8 @@
 							<param>com.danti.football.repository.*</param>
 						</targetClasses>
 						<targetTests>
-							<param>com.danti.football.controller.*</param>
-							<param>com.danti.football.repository.*</param>
+							<param>com.danti.football.controller.*Test</param>
+							<param>com.danti.football.repository.*Test</param>
 						</targetTests>
 						<mutators>
 							<mutator>DEFAULTS</mutator>
@@ -145,8 +169,56 @@
 					</configuration>
 				</plugin>
 
+				<plugin>
+					<groupId>org.codehaus.mojo</groupId>
+					<artifactId>build-helper-maven-plugin</artifactId>
+					<version>${build-helper-maven-plugin-version}</version>
+					<executions>
+						<execution>
+							<id>add-test-source</id>
+							<phase>generate-test-sources</phase>
+							<goals>
+								<goal>add-test-source</goal>
+							</goals>
+							<configuration>
+								<sources>
+									<source>src/it/java</source>
+								</sources>
+							</configuration>
+						</execution>
+					</executions>
+				</plugin>
+
+				<plugin>
+					<groupId>org.apache.maven.plugins</groupId>
+					<artifactId>maven-failsafe-plugin</artifactId>
+					<version>${maven-failsafe-plugin-version}</version>
+					<executions>
+						<execution>
+							<goals>
+								<goal>integration-test</goal>
+								<goal>verify</goal>
+							</goals>
+						</execution>
+					</executions>
+				</plugin>
+
 			</plugins>
 		</pluginManagement>
+
+		<plugins>
+
+			<plugin>
+				<groupId>org.codehaus.mojo</groupId>
+				<artifactId>build-helper-maven-plugin</artifactId>
+			</plugin>
+
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-failsafe-plugin</artifactId>
+			</plugin>
+
+		</plugins>
 
 	</build>
 

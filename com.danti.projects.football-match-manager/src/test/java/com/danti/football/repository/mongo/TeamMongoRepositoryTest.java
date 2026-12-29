@@ -25,7 +25,7 @@ import de.bwaldvogel.mongo.backend.memory.MemoryBackend;
 public class TeamMongoRepositoryTest {
 
 	private static final String MATCH_MANAGER_DB_NAME = "match-manager";
-	private static final String TEAM = "team";
+	private static final String TEAM_COLLECTION_NAME = "team";
 
 	private static MongoServer server;
 	private static InetSocketAddress serverAddress;
@@ -48,10 +48,10 @@ public class TeamMongoRepositoryTest {
 	@Before
 	public void setup() {
 		client = new MongoClient(new ServerAddress(serverAddress));
-		teamRepository = new TeamMongoRepository(client, MATCH_MANAGER_DB_NAME, TEAM);
+		teamRepository = new TeamMongoRepository(client, MATCH_MANAGER_DB_NAME, TEAM_COLLECTION_NAME);
 		MongoDatabase database = client.getDatabase(MATCH_MANAGER_DB_NAME);
 		database.drop();
-		teamCollection = database.getCollection(TEAM);
+		teamCollection = database.getCollection(TEAM_COLLECTION_NAME);
 	}
 
 	@After
