@@ -3,7 +3,7 @@ package com.danti.football.model;
 import java.util.Objects;
 
 public class Match {
-	 
+
 	private String id;
 	private String homeTeamId;
 	private String awayTeamId;

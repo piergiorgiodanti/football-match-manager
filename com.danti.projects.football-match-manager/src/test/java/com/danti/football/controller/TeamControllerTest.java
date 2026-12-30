@@ -72,4 +72,5 @@ public class TeamControllerTest {
 			.showTeamError("Already existing team with id 1", existingTeam);
 		verifyNoMoreInteractions(ignoreStubs(teamRepository));
 	}
+
 }

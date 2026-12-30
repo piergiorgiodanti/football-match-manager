@@ -178,4 +178,5 @@ public class MatchControllerTest {
 			.showMatchError("No existing match with id 1", match);
 		verifyNoMoreInteractions(ignoreStubs(matchRepository));
 	}
+
 }
