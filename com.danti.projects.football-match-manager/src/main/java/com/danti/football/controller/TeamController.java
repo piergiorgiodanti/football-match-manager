@@ -20,12 +20,13 @@ public class TeamController {
 
 	public void newTeam(Team team) {
 		Team existingTeam = teamRepository.findById(team.getId());
-		if(existingTeam != null) {
+		if (existingTeam != null) {
 			managerView.showTeamError("Already existing team with id " + team.getId(), existingTeam);
 			return;
 		}
-		
+
 		teamRepository.save(team);
 		managerView.teamAdded(team);
 	}
+
 }
