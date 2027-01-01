@@ -42,6 +42,10 @@ public class MatchManagerSwingViewTest extends AssertJSwingJUnitTestCase {
 
 	private AutoCloseable closeable;
 
+	private static final String HOME_TEAM_ID = "1";
+
+	private static final String AWAY_TEAM_ID = "2";
+
 	@Override
 	protected void onSetUp() throws Exception {
 		closeable = MockitoAnnotations.openMocks(this);
@@ -185,7 +189,8 @@ public class MatchManagerSwingViewTest extends AssertJSwingJUnitTestCase {
 	@Test @GUITest
 	public void testDeleteButtonShouldBeEnabledOnlyWhenAMatchIsSelected() {
 		GuiActionRunner.execute(() ->
-			managerSwingView.getListMatchesModel().addElement(new Match("1", "1", "2", 1, 0)));
+			managerSwingView.getListMatchesModel()
+			.addElement(new Match("1", HOME_TEAM_ID, AWAY_TEAM_ID, 1, 0)));
 		window.list("matchList").selectItem(0);
 		JButtonFixture deleteButton = window.button(JButtonMatcher.withText("Delete selected"));
 		deleteButton.requireEnabled();
@@ -200,9 +205,9 @@ public class MatchManagerSwingViewTest extends AssertJSwingJUnitTestCase {
 		GuiActionRunner.execute(() ->
 			managerSwingView.showAllTeams(Arrays.asList(team1, team2)));
 		assertThat(window.comboBox("homeTeamComboBox").contents())
-				.containsExactly(team1.toString(), team2.toString());
+			.containsExactly(team1.toString(), team2.toString());
 		assertThat(window.comboBox("awayTeamComboBox").contents())
-				.containsExactly(team1.toString(), team2.toString());
+			.containsExactly(team1.toString(), team2.toString());
 	}
 
 	@Test
@@ -220,16 +225,16 @@ public class MatchManagerSwingViewTest extends AssertJSwingJUnitTestCase {
 		GuiActionRunner.execute(() ->
 			managerSwingView.teamAdded(new Team("1", "team")));
 		assertThat(window.comboBox("homeTeamComboBox").contents())
-				.containsExactly(team.toString());
+			.containsExactly(team.toString());
 		assertThat(window.comboBox("awayTeamComboBox").contents())
-				.containsExactly(team.toString());
+			.containsExactly(team.toString());
 		window.label("errorMessageLabel").requireText(" ");
 	}
 
 	@Test
 	public void testShowAllMatchesShouldAddMatchDescriptionsToTheList() {
-		Match match1 = new Match("1", "1", "2", 2, 1);
-		Match match2 = new Match("2", "1", "2", 2, 1);
+		Match match1 = new Match("1", HOME_TEAM_ID, AWAY_TEAM_ID, 2, 1);
+		Match match2 = new Match("2", HOME_TEAM_ID, AWAY_TEAM_ID, 2, 1);
 		GuiActionRunner.execute(() ->
 			managerSwingView.showAllMatches(Arrays.asList(match1, match2)));
 		assertThat(window.list("matchList").contents())
@@ -238,7 +243,7 @@ public class MatchManagerSwingViewTest extends AssertJSwingJUnitTestCase {
 
 	@Test
 	public void testShowMatchErrorShouldShowTheMessageInTheErrorLabel() {
-		Match match = new Match("1", "1", "2", 2, 1);
+		Match match = new Match("1", HOME_TEAM_ID, AWAY_TEAM_ID, 2, 1);
 		GuiActionRunner.execute(() ->
 			managerSwingView.showMatchError("error message", match));
 		window.label("errorMessageLabel")
@@ -247,9 +252,9 @@ public class MatchManagerSwingViewTest extends AssertJSwingJUnitTestCase {
 
 	@Test
 	public void testMatchAddedShouldAddTheMatchToTheListAndResetTheErrorLabel() {
-		Match match = new Match("1", "1", "2", 2, 1);
+		Match match = new Match("1", HOME_TEAM_ID, AWAY_TEAM_ID, 2, 1);
 		GuiActionRunner.execute(() ->
-			managerSwingView.matchAdded(new Match("1", "1", "2", 2, 1)));
+			managerSwingView.matchAdded(new Match("1", HOME_TEAM_ID, AWAY_TEAM_ID, 2, 1)));
 		assertThat(window.list("matchList").contents())
 			.containsExactly(match.toString());
 		window.label("errorMessageLabel").requireText(" ");
@@ -257,8 +262,8 @@ public class MatchManagerSwingViewTest extends AssertJSwingJUnitTestCase {
 
 	@Test
 	public void testMatchRemovedShouldRemoveTheMatchFromTheListAndResetTheErrorLabel() {
-		Match match1 = new Match("1", "1", "2", 2, 1);
-		Match match2 = new Match("2", "1", "2", 2, 1);
+		Match match1 = new Match("1", HOME_TEAM_ID, AWAY_TEAM_ID, 2, 1);
+		Match match2 = new Match("2", HOME_TEAM_ID, AWAY_TEAM_ID, 2, 1);
 		GuiActionRunner.execute(
 			() -> {
 				DefaultListModel<Match> listMatchesModel =
@@ -268,7 +273,7 @@ public class MatchManagerSwingViewTest extends AssertJSwingJUnitTestCase {
 			}
 		);
 		GuiActionRunner.execute(() ->
-			managerSwingView.matchRemoved(new Match("1", "1", "2", 2, 1))
+			managerSwingView.matchRemoved(new Match("1", HOME_TEAM_ID, AWAY_TEAM_ID, 2, 1))
 		);
 		String[] listContents = window.list("matchList").contents();
 		assertThat(listContents).containsExactly(match2.toString());
@@ -296,13 +301,13 @@ public class MatchManagerSwingViewTest extends AssertJSwingJUnitTestCase {
 		window.textBox("matchIdTextBox").enterText("1");
 		window.button(JButtonMatcher.withText("Add match")).click();
 		verify(matchController)
-			.newMatch(new Match("1", "1", "2", 2, 1));
+			.newMatch(new Match("1", HOME_TEAM_ID, AWAY_TEAM_ID, 2, 1));
 	}
 
 	@Test
 	public void testDeleteButtonShouldDelegateToMatchControllerDeleteMatch() {
-		Match match1 = new Match("1", "1", "2", 2, 1);
-		Match match2 = new Match("2", "1", "2", 2, 1);
+		Match match1 = new Match("1", HOME_TEAM_ID, AWAY_TEAM_ID, 2, 1);
+		Match match2 = new Match("2", HOME_TEAM_ID, AWAY_TEAM_ID, 2, 1);
 		GuiActionRunner.execute(
 			() -> {
 				DefaultListModel<Match> listMatchesModel =

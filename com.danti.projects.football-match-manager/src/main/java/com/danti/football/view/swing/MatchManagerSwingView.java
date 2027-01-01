@@ -19,6 +19,7 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTextField;
 import javax.swing.ListSelectionModel;
+import javax.swing.WindowConstants;
 import javax.swing.border.EmptyBorder;
 
 import com.danti.football.controller.MatchController;
@@ -31,31 +32,31 @@ public class MatchManagerSwingView extends JFrame implements MatchManagerView {
 
 	private static final long serialVersionUID = 1L;
 
-	private JPanel contentPane;
-	private JTextField txtTeamId;
-	private JTextField txtTeamName;
-	private JButton btnAddTeam;
-	private JLabel lblHomeTeam;
-	private JComboBox<Team> comboBoxHomeTeam;
-	private JLabel lblHomeScore;
-	private JTextField txtHomeScore;
-	private JLabel lblAwayTeam;
-	private JComboBox<Team> comboBoxAwayTeam;
-	private JLabel lblAwayScore;
-	private JTextField txtAwayScore;
-	private JList<Match> listMatches;
-	private JLabel lblMatchId;
-	private JTextField txtMatchId;
-	private JButton btnAddMatch;
-	private JButton btnDeleteSelected;
-	private JLabel lblErrorMessage;
-	private DefaultComboBoxModel<Team> homeTeamComboModel;
-	private DefaultComboBoxModel<Team> awayTeamComboModel;
-	private DefaultListModel<Match> listMatchesModel;
-	private JScrollPane scrollPane;
+	private final JPanel contentPane;
+	private final JTextField txtTeamId;
+	private final JTextField txtTeamName;
+	private final JButton btnAddTeam;
+	private final JLabel lblHomeTeam;
+	private final JComboBox<Team> comboBoxHomeTeam;
+	private final JLabel lblHomeScore;
+	private final JTextField txtHomeScore;
+	private final JLabel lblAwayTeam;
+	private final JComboBox<Team> comboBoxAwayTeam;
+	private final JLabel lblAwayScore;
+	private final JTextField txtAwayScore;
+	private final JList<Match> listMatches;
+	private final JLabel lblMatchId;
+	private final JTextField txtMatchId;
+	private final JButton btnAddMatch;
+	private final JLabel lblErrorMessage;
+	private final DefaultComboBoxModel<Team> homeTeamComboModel;
+	private final DefaultComboBoxModel<Team> awayTeamComboModel;
+	private final DefaultListModel<Match> listMatchesModel;
+	private final JScrollPane scrollPane;
+	private final JButton btnDeleteSelected;
 
-	private TeamController teamController;
-	private MatchController matchController;
+	private transient TeamController teamController;
+	private transient MatchController matchController;
 
 	public void setTeamController(TeamController teamController) {
 		this.teamController = teamController;
@@ -82,7 +83,7 @@ public class MatchManagerSwingView extends JFrame implements MatchManagerView {
 	 */
 	public MatchManagerSwingView() {
 		setTitle("Football Match Manager View");
-		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
 		setBounds(100, 100, 450, 300);
 		contentPane = new JPanel();
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
@@ -283,8 +284,6 @@ public class MatchManagerSwingView extends JFrame implements MatchManagerView {
 		contentPane.add(scrollPane, gbc_scrollPane);
 		listMatches = new JList<>(listMatchesModel);
 		scrollPane.setViewportView(listMatches);
-		listMatches.addListSelectionListener(e ->
-			btnDeleteSelected.setEnabled(listMatches.getSelectedIndex() != -1));
 		listMatches.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
 		listMatches.setName("matchList");
 
@@ -297,6 +296,9 @@ public class MatchManagerSwingView extends JFrame implements MatchManagerView {
 		gbc_btnDeleteSelected.gridx = 3;
 		gbc_btnDeleteSelected.gridy = 6;
 		contentPane.add(btnDeleteSelected, gbc_btnDeleteSelected);
+
+		listMatches.addListSelectionListener(e ->
+		btnDeleteSelected.setEnabled(listMatches.getSelectedIndex() != -1));
 
 		lblErrorMessage = new JLabel(" ");
 		lblErrorMessage.setName("errorMessageLabel");
