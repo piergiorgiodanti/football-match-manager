@@ -8,7 +8,7 @@ import com.danti.football.model.Team;
 public interface MatchManagerView {
 	void showAllTeams(List<Team> teams);
 	void teamAdded(Team team);
-	void showTeamError(String messsage, Team team);
+	void showTeamError(String message, Team team);
 	void showAllMatches(List<Match> matches);
 	void matchAdded(Match match);
 	void matchRemoved(Match match);

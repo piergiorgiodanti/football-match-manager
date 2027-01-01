@@ -20,7 +20,7 @@
 		<mongo-java-driver-version>3.12.14</mongo-java-driver-version>
 		<logback-classic-version>1.5.37</logback-classic-version>
 		<mongo-java-server-version>1.11.1</mongo-java-server-version>
-		<assertj-core-version>3.27.7</assertj-core-version>
+		<assertj-swing-junit-version>3.17.1</assertj-swing-junit-version>
 		<testcontainers-version>1.21.4</testcontainers-version>
 
 		<!-- Plugin versions -->
@@ -32,11 +32,11 @@
 		<build-helper-maven-plugin-version>3.6.1</build-helper-maven-plugin-version>
 		<maven-failsafe-plugin-version>3.5.6</maven-failsafe-plugin-version>
 
-		<!-- JaCoCo exclusions -->
-		<jacoco.exclusions>**/model/*.*</jacoco.exclusions>
-
 		<!--  SonarCloud configurations -->
-		<sonar.coverage.exclusions>**/model/*.*</sonar.coverage.exclusions>
+		<sonar.coverage.exclusions>
+			**/model/*.*,
+			**/MatchManagerSwingApp.*
+		</sonar.coverage.exclusions>
 		<sonar.tests>
 			${project.basedir}/src/test/java,
 			${project.basedir}/src/it/java
@@ -45,7 +45,19 @@
 			${project.build.directory}/surefire-reports,
 			${project.build.directory}/failsafe-reports
 		</sonar.junit.reportPaths>
-
+		<sonar.issue.ignore.multicriteria>e11,e12</sonar.issue.ignore.multicriteria>
+		<sonar.issue.ignore.multicriteria.e11.ruleKey>
+			java:S117
+		</sonar.issue.ignore.multicriteria.e11.ruleKey>
+		<sonar.issue.ignore.multicriteria.e11.resourceKey>
+			**/MatchManagerSwingView.java
+		</sonar.issue.ignore.multicriteria.e11.resourceKey>
+		<sonar.issue.ignore.multicriteria.e12.ruleKey>
+			java:S2699
+		</sonar.issue.ignore.multicriteria.e12.ruleKey>
+		<sonar.issue.ignore.multicriteria.e12.resourceKey>
+			**/MatchManagerSwingViewTest.java
+		</sonar.issue.ignore.multicriteria.e12.resourceKey>
 	</properties>
 
 	<dependencies>
@@ -59,8 +71,8 @@
 
 		<dependency>
 			<groupId>org.assertj</groupId>
-			<artifactId>assertj-core</artifactId>
-			<version>${assertj-core-version}</version>
+			<artifactId>assertj-swing-junit</artifactId>
+			<version>${assertj-swing-junit-version}</version>
 			<scope>test</scope>
 		</dependency>
 
@@ -121,7 +133,8 @@
 					<version>${jacoco-maven-plugin-version}</version>
 					<configuration>
 						<excludes>
-							<exclude>${jacoco.exclusions}</exclude>
+							<exclude>**/model/*.*</exclude>
+							<exclude>**/MatchManagerSwingApp*</exclude>
 						</excludes>
 					</configuration>
 					<executions>
