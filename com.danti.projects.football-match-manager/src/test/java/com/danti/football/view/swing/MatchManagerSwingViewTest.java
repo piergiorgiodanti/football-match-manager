@@ -198,7 +198,7 @@ public class MatchManagerSwingViewTest extends AssertJSwingJUnitTestCase {
 		deleteButton.requireDisabled();
 	}
 
-	@Test
+	@Test @GUITest
 	public void testShowAllTeamsShouldAddTeamDescriptionsToTheComboBoxes() {
 		Team team1 = new Team("1", "a team");
 		Team team2 = new Team("2", "another team");
@@ -210,7 +210,7 @@ public class MatchManagerSwingViewTest extends AssertJSwingJUnitTestCase {
 			.containsExactly(team1.toString(), team2.toString());
 	}
 
-	@Test
+	@Test @GUITest
 	public void testShowTeamErrorShouldShowTheMessageInTheErrorLabel() {
 		Team team = new Team("1", "team");
 		GuiActionRunner.execute(() ->
@@ -219,7 +219,7 @@ public class MatchManagerSwingViewTest extends AssertJSwingJUnitTestCase {
 			.requireText("error message: " + team);
 	}
 
-	@Test
+	@Test @GUITest
 	public void testTeamAddedShouldAddTheTeamToTheComboBoxesAndResetTheErrorLabel() {
 		Team team = new Team("1", "team");
 		GuiActionRunner.execute(() ->
@@ -231,7 +231,7 @@ public class MatchManagerSwingViewTest extends AssertJSwingJUnitTestCase {
 		window.label("errorMessageLabel").requireText(" ");
 	}
 
-	@Test
+	@Test @GUITest
 	public void testShowAllMatchesShouldAddMatchDescriptionsToTheList() {
 		Match match1 = new Match("1", HOME_TEAM_ID, AWAY_TEAM_ID, 2, 1);
 		Match match2 = new Match("2", HOME_TEAM_ID, AWAY_TEAM_ID, 2, 1);
@@ -241,7 +241,7 @@ public class MatchManagerSwingViewTest extends AssertJSwingJUnitTestCase {
 			.containsExactly(match1.toString(), match2.toString());
 	}
 
-	@Test
+	@Test @GUITest
 	public void testShowMatchErrorShouldShowTheMessageInTheErrorLabel() {
 		Match match = new Match("1", HOME_TEAM_ID, AWAY_TEAM_ID, 2, 1);
 		GuiActionRunner.execute(() ->
@@ -250,7 +250,7 @@ public class MatchManagerSwingViewTest extends AssertJSwingJUnitTestCase {
 			.requireText("error message: " + match);
 	}
 
-	@Test
+	@Test @GUITest
 	public void testMatchAddedShouldAddTheMatchToTheListAndResetTheErrorLabel() {
 		Match match = new Match("1", HOME_TEAM_ID, AWAY_TEAM_ID, 2, 1);
 		GuiActionRunner.execute(() ->
@@ -260,7 +260,7 @@ public class MatchManagerSwingViewTest extends AssertJSwingJUnitTestCase {
 		window.label("errorMessageLabel").requireText(" ");
 	}
 
-	@Test
+	@Test @GUITest
 	public void testMatchRemovedShouldRemoveTheMatchFromTheListAndResetTheErrorLabel() {
 		Match match1 = new Match("1", HOME_TEAM_ID, AWAY_TEAM_ID, 2, 1);
 		Match match2 = new Match("2", HOME_TEAM_ID, AWAY_TEAM_ID, 2, 1);
@@ -280,7 +280,7 @@ public class MatchManagerSwingViewTest extends AssertJSwingJUnitTestCase {
 		window.label("errorMessageLabel").requireText(" ");
 	}
 
-	@Test
+	@Test @GUITest
 	public void testAddTeamButtonShouldDelegateToTeamControllerNewTeam() {
 		window.textBox("teamIdTextBox").enterText("1");
 		window.textBox("teamNameTextBox").enterText("team");
@@ -288,7 +288,7 @@ public class MatchManagerSwingViewTest extends AssertJSwingJUnitTestCase {
 		verify(teamController).newTeam(new Team("1", "team"));
 	}
 
-	@Test
+	@Test @GUITest
 	public void testAddMatchButtonShouldDelegateToMatchControllerNewMatch() {
 		GuiActionRunner.execute(() -> {
 			managerSwingView.getHomeTeamComboModel().addElement(new Team("1", "a team"));
@@ -304,7 +304,7 @@ public class MatchManagerSwingViewTest extends AssertJSwingJUnitTestCase {
 			.newMatch(new Match("1", HOME_TEAM_ID, AWAY_TEAM_ID, 2, 1));
 	}
 
-	@Test
+	@Test @GUITest
 	public void testDeleteButtonShouldDelegateToMatchControllerDeleteMatch() {
 		Match match1 = new Match("1", HOME_TEAM_ID, AWAY_TEAM_ID, 2, 1);
 		Match match2 = new Match("2", HOME_TEAM_ID, AWAY_TEAM_ID, 2, 1);
