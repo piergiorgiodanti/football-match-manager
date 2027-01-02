@@ -100,13 +100,13 @@ public class MatchManagerSwingAppE2E extends AssertJSwingJUnitTestCase {
 
 	@Test @GUITest
 	public void testTeamAddButtonSuccess() {
-		window.textBox("teamIdTextBox").enterText("T10");
+		window.textBox("teamIdTextBox").enterText("T3");
 		window.textBox("teamNameTextBox").enterText("new team");
 		window.button(JButtonMatcher.withText("Add team")).click();
 		assertThat(window.comboBox("homeTeamComboBox").contents())
-			.anySatisfy(e -> assertThat(e).contains("T10", "new team"));
+			.anySatisfy(e -> assertThat(e).contains("T3", "new team"));
 		assertThat(window.comboBox("awayTeamComboBox").contents())
-			.anySatisfy(e -> assertThat(e).contains("T10", "new team"));
+			.anySatisfy(e -> assertThat(e).contains("T3", "new team"));
 	}
 
 	@Test @GUITest
@@ -124,10 +124,10 @@ public class MatchManagerSwingAppE2E extends AssertJSwingJUnitTestCase {
 		window.comboBox("awayTeamComboBox").selectItem(1);
 		window.textBox("homeScoreTextBox").enterText("3");
 		window.textBox("awayScoreTextBox").enterText("4");
-		window.textBox("matchIdTextBox").enterText("M10");
+		window.textBox("matchIdTextBox").enterText("M2");
 		window.button(JButtonMatcher.withText("Add match")).click();
 		assertThat(window.list("matchList").contents())
-			.anySatisfy(e -> assertThat(e).contains("M10",
+			.anySatisfy(e -> assertThat(e).contains("M2",
 				TEAM_FIXTURE_1_ID, TEAM_FIXTURE_2_ID, "3", "4"));
 	}
 
@@ -171,29 +171,29 @@ public class MatchManagerSwingAppE2E extends AssertJSwingJUnitTestCase {
 				String.valueOf(MATCH_FIXTURE_HOME_SCORE),
 				String.valueOf(MATCH_FIXTURE_AWAY_SCORE));
 	}
-	
+
 	private void addTestTeamToDatabase(String id, String name) {
 		mongoClient
 			.getDatabase(MATCH_MANAGER_DB_NAME)
 			.getCollection(TEAM_COLLECTION_NAME)
 			.insertOne(
 				new Document()
-				.append("id", id)
-				.append("name", name));
+					.append("id", id)
+					.append("name", name));
 	}
-	
-	private void addTestMatchToDatabase(String id, String homeTeamId, String awayTeamId, 
+
+	private void addTestMatchToDatabase(String id, String homeTeamId, String awayTeamId,
 			int homeScore, int awayScore) {
 		mongoClient
 			.getDatabase(MATCH_MANAGER_DB_NAME)
 			.getCollection(MATCH_COLLECTION_NAME)
 			.insertOne(
 				new Document()
-				.append("id", id)
-				.append("homeTeam", homeTeamId)
-				.append("awayTeam", awayTeamId)
-				.append("homeScore", homeScore)
-				.append("awayScore", awayScore));
+					.append("id", id)
+					.append("homeTeam", homeTeamId)
+					.append("awayTeam", awayTeamId)
+					.append("homeScore", homeScore)
+					.append("awayScore", awayScore));
 	}
 
 	private void removeTestMatchFromDatabase(String id) {
